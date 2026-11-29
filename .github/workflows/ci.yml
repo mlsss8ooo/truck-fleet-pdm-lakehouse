@@ -17,15 +17,15 @@ jobs:
     timeout-minutes: 10
     
     steps:
-      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       
       - name: Set up Python
-        uses: actions/setup-python@0b93645e9fea7318ecaed2b359559ac225c90a2b # v5.3.0
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: '3.12'
       
       - name: Install uv
-        uses: astral-sh/setup-uv@7538628ea4f8666e0796bb8ca3fc682aba42ea10 # v5.1.1
+        uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
       
       - name: Install dependencies
         run: uv sync
@@ -41,24 +41,24 @@ jobs:
       
       - name: Upload coverage reports
         if: always()
-        uses: actions/upload-artifact@b4b15b8c7c6ac21ea08fcf65892d2ee8f75cf882 # v4.4.3
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: coverage-report
           path: |
             htmlcov/
             coverage.xml
-          retention-days: 2
+          retention-days: 30
       
       - name: Coverage comment
         if: github.event_name == 'pull_request'
-        uses: py-cov-action/python-coverage-comment-action@9e1dab851248a73319d44f31aa753d54bc91fb2f # v3.29
+        uses: py-cov-action/python-coverage-comment-action@281cb0dcb5b15d4773037d51873558fddc5a7df8 # v4.7
         with:
           GITHUB_TOKEN: ${{ github.token }}
           MINIMUM_GREEN: 80
           MINIMUM_ORANGE: 70
       
       - name: Setup Databricks CLI
-        uses: databricks/setup-cli@11184ff5fdbb7de2cbc69f8a518e9d1949d9eaa5 # v0.234.0
+        uses: databricks/setup-cli@e1dad86b08f6ea07707aea128ec4bfa76af8db55 # v1.28.0
       
       - name: Validate bundle
         run: databricks bundle validate -t free
