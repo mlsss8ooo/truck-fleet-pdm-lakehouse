@@ -17,7 +17,7 @@ sync:
 
 
 targets:
-  free:
+  dev_free:
     # Any job schedules and triggers are paused by default.
     mode: development
     default: true

@@ -15,6 +15,7 @@ jobs:
   lint-and-test:
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    environment: dev_free
     
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -55,16 +56,13 @@ jobs:
             coverage.xml
           retention-days: 1
       
-      # - name: Coverage comment
-      #   if: github.event_name == 'pull_request'
-      #   uses: py-cov-action/python-coverage-comment-action@281cb0dcb5b15d4773037d51873558fddc5a7df8 # v4.7
-      #   with:
-      #     GITHUB_TOKEN: ${{ github.token }}
-      #     MINIMUM_GREEN: 80
-      #     MINIMUM_ORANGE: 70
       
       - name: Setup Databricks CLI
         uses: databricks/setup-cli@e1dad86b08f6ea07707aea128ec4bfa76af8db55 # v1.28.0
       
       - name: Validate bundle
-        run: databricks bundle validate -t free
+        env:
+          DATABRICKS_HOST: ${{ vars.DATABRICKS_HOST }}
+          DATABRICKS_CLIENT_ID: ${{ vars.DATABRICKS_CLIENT_ID }}
+          DATABRICKS_CLIENT_SECRET: ${{ secrets.DATABRICKS_CLIENT_SECRET }}
+        run: databricks bundle validate -t dev_free
