@@ -23,7 +23,6 @@ targets:
     default: true
     workspace:
       host: https://dbc-979f914b-a9ed.cloud.databricks.com
-      profile: freedev
 
     variables:
       catalog: pdm_dev
