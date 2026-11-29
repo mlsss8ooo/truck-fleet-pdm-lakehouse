@@ -21,3 +21,6 @@ data/staging/*
 !data/.gitkeep
 !data/raw/.gitkeep
 !data/staging/.gitkeep
+
+# Notes
+mynotes/
