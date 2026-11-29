@@ -16,5 +16,8 @@ htmlcov/
 .ruff_cache/
 
 # Data
-data/*
+data/raw/*
+data/staging/*
 !data/.gitkeep
+!data/raw/.gitkeep
+!data/staging/.gitkeep
