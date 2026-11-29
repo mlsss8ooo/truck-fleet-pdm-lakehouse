@@ -7,6 +7,10 @@ on:
     branches: [main]
   workflow_call:
 
+permissions:
+  contents: read
+  pull-requests: write
+
 jobs:
   lint-and-test:
     runs-on: ubuntu-latest
@@ -33,7 +37,25 @@ jobs:
         run: uv run ruff format --check .
       
       - name: Run tests
-        run: uv run pytest -v --cov=src/fleet_pdm --cov-report=term-missing
+        run: uv run pytest -v --cov=src/fleet_pdm --cov-report=term-missing --cov-report=html --cov-report=xml --cov-fail-under=75
+      
+      - name: Upload coverage reports
+        if: always()
+        uses: actions/upload-artifact@b4b15b8c7c6ac21ea08fcf65892d2ee8f75cf882 # v4.4.3
+        with:
+          name: coverage-report
+          path: |
+            htmlcov/
+            coverage.xml
+          retention-days: 2
+      
+      - name: Coverage comment
+        if: github.event_name == 'pull_request'
+        uses: py-cov-action/python-coverage-comment-action@9e1dab851248a73319d44f31aa753d54bc91fb2f # v3.29
+        with:
+          GITHUB_TOKEN: ${{ github.token }}
+          MINIMUM_GREEN: 80
+          MINIMUM_ORANGE: 70
       
       - name: Setup Databricks CLI
         uses: databricks/setup-cli@11184ff5fdbb7de2cbc69f8a518e9d1949d9eaa5 # v0.234.0
