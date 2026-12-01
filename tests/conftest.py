@@ -1,9 +1,13 @@
+import os
+
 import pytest
 from pyspark.sql import SparkSession
 
 
 @pytest.fixture(scope="session")
 def spark():
+    os.environ.setdefault("HADOOP_USER_NAME", "test")
+
     session = (
         SparkSession.builder.master("local[2]")
         .appName("fleet-pdm-unit-tests")
